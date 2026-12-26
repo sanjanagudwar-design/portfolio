@@ -11,6 +11,7 @@ import {
   Linkedin,
   Mail,
   MapPin,
+  MessageCircle,
   Send,
 } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
@@ -304,6 +305,16 @@ export function ResumeContactSection({ onOpenResume }: ResumeContactSectionProps
                   className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-[#5CE1B8] transition-colors hover:border-[#5CE1B8] hover:bg-[#5CE1B8] hover:text-[#0D2626]"
                 >
                   <Mail className="h-4 w-4" />
+                </a>
+                <a
+                  href="https://wa.me/918626057735"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="WhatsApp"
+                  title="WhatsApp"
+                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-[#5CE1B8] transition-colors hover:border-[#5CE1B8] hover:bg-[#5CE1B8] hover:text-[#0D2626]"
+                >
+                  <MessageCircle className="h-4 w-4" />
                 </a>
                 <a
                   href={socials.github}
