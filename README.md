@@ -1,6 +1,6 @@
 # Sanjana Gudwar — Developer Portfolio
 
-> **Live Portfolio:** [https://sanjanagudwar-portfolio.netlify.app](https://sanjanagudwar-portfolio.netlify.app)
+> **Live Portfolio:** [https://portfolio-eta-nine-2rjvp1h6bv.vercel.app](https://portfolio-eta-nine-2rjvp1h6bv.vercel.app)
 
 A fast, mobile-responsive portfolio built with **React**, **TypeScript**, **Vite**, and **Tailwind CSS**, inspired by the clean deep-forest-teal & mint-emerald bento architecture of *On Consult*.
 
