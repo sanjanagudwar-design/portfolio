@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { SkillsSection } from './components/SkillsSection';
@@ -10,21 +9,22 @@ import { AchievementsSection } from './components/AchievementsSection';
 import { EducationSection } from './components/EducationSection';
 import { FaqSection } from './components/FaqSection';
 import { ResumeContactSection } from './components/ResumeContactSection';
-import { ResumeModal } from './components/ResumeModal';
 import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { LoadingScreen } from './components/LoadingScreen';
 
 export function App() {
-  const [resumeOpen, setResumeOpen] = useState(false);
+  const openResume = () => {
+    window.open('/Sanjana_Gudwar_Resume.pdf', '_blank', 'noopener,noreferrer');
+  };
 
   return (
     <div className="min-h-screen overflow-x-clip bg-[#F6F8F8] text-[#0F172A]">
       <LoadingScreen />
       <ScrollProgressBar />
-      <Navbar onOpenResume={() => setResumeOpen(true)} />
+      <Navbar onOpenResume={openResume} />
       <main>
         {/* 1. Home & 2. About */}
-        <HeroSection onOpenResume={() => setResumeOpen(true)} />
+        <HeroSection onOpenResume={openResume} />
         {/* 3. Skills */}
         <SkillsSection />
         {/* 4. Projects */}
@@ -42,9 +42,8 @@ export function App() {
         {/* 9b. FAQ */}
         <FaqSection />
         {/* 10. Contact & Resume */}
-        <ResumeContactSection onOpenResume={() => setResumeOpen(true)} />
+        <ResumeContactSection onOpenResume={openResume} />
       </main>
-      <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
     </div>
   );
 }
