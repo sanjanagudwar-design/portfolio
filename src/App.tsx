@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { SkillsSection } from './components/SkillsSection';
@@ -16,6 +17,36 @@ export function App() {
   const openResume = () => {
     window.open('/Sanjana_Gudwar_Resume.pdf', '_blank', 'noopener,noreferrer');
   };
+
+  useEffect(() => {
+    const sections = Array.from(document.querySelectorAll('main > section'));
+    // Keep hero (#home) immediately visible on first paint
+    sections.forEach((sec) => {
+      if (sec.id !== 'home') {
+        sec.classList.add('reveal-section');
+      }
+    });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+    );
+
+    sections.forEach((sec) => {
+      if (sec.id !== 'home') {
+        observer.observe(sec);
+      }
+    });
+
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <div className="min-h-screen overflow-x-clip bg-[#F6F8F8] text-[#0F172A]">
