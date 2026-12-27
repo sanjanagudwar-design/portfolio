@@ -117,6 +117,7 @@ export const portfolioData = {
     github: 'https://github.com/sanjanagudwar-design',
     linkedin: 'https://www.linkedin.com/in/sanjana-gudwar-70a308360',
     leetcode: 'https://leetcode.com/u/sanjanagudwar/',
+    instagram: 'https://www.instagram.com/sanjana_gudwar/',
     geeksforgeeks: '',
   },
 
