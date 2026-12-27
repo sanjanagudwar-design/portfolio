@@ -232,10 +232,10 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
               ))}
             </div>
 
-            <div className="mt-7 border-t border-slate-100 pt-6">
+            <div className="mt-7 border-t border-slate-100 pt-5">
               <a
                 href="#journey"
-                className="inline-flex items-center gap-2 rounded-full bg-[#0D2626] px-7 py-3.5 text-sm font-bold text-[#5CE1B8] transition-colors hover:bg-[#123333] sm:text-base"
+                className="inline-flex items-center gap-2 rounded-full border border-[#0D2626]/15 bg-[#EAF5F1] px-5 py-2.5 text-sm font-semibold text-[#0D2626] transition-colors hover:border-[#0D2626] hover:bg-[#0D2626] hover:text-[#5CE1B8]"
               >
                 More About Me
                 <ArrowRight className="h-4 w-4" />
