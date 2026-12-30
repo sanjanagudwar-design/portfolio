@@ -1,7 +1,6 @@
 # Sanjana Gudwar — Developer Portfolio
 
 > **Live Portfolio:** [https://portfolio-eta-nine-2rjvp1h6bv.vercel.app](https://portfolio-eta-nine-2rjvp1h6bv.vercel.app)  
-> **GitHub Repository:** [https://github.com/sanjanagudwar-design/portfolio](https://github.com/sanjanagudwar-design/portfolio)  
 > **Resume PDF:** [Sanjana_Gudwar_Resume.pdf](https://portfolio-eta-nine-2rjvp1h6bv.vercel.app/Sanjana_Gudwar_Resume.pdf)
 
 A fast, mobile-responsive personal developer portfolio built with **React 18**, **TypeScript**, **Vite 6**, and **Tailwind CSS**, featuring a signature **Dark Teal (`#0D2626`) & Mint (`#5CE1B8`)** theme, a **Venetian-blind Dark/Light Mode toggle**, a **3-stage Taffy-style loading screen**, and smooth scroll-reveal & hover animations.
