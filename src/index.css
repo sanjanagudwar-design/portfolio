@@ -290,6 +290,37 @@ html.dark {
   --color-surface: #081515;
 }
 
+/* Enforce 3 locked text sizes: 72px/40px headlines, 18px body, 14px labels */
+:root {
+  --text-headline: 72px;
+  --text-headline-mobile: 40px;
+  --text-body: 18px;
+  --text-label: 14px;
+}
+
+body,
+p,
+li {
+  font-size: var(--text-body);
+}
+
+#home h1 {
+  font-size: var(--text-headline-mobile);
+  line-height: 1.05;
+}
+
+@media (min-width: 768px) {
+  #home h1 {
+    font-size: var(--text-headline);
+  }
+}
+
+.font-mono,
+label,
+nav a {
+  font-size: var(--text-label);
+}
+
 /* Enforce 2 locked fonts across the entire app */
 body,
 p,
