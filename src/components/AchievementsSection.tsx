@@ -133,7 +133,7 @@ export function AchievementsSection() {
                         : 'bg-[#0D2626] text-[#5CE1B8] hover:bg-[#134E4A]'
                     }`}
                   >
-                    View Proof
+                    View Details
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
                 </div>
