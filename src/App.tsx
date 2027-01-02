@@ -1,4 +1,6 @@
 import { useEffect } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { SkillsSection } from './components/SkillsSection';
@@ -18,33 +20,65 @@ export function App() {
   };
 
   useEffect(() => {
-    const sections = Array.from(document.querySelectorAll('main > section'));
-    // Keep hero (#home) immediately visible on first paint
-    sections.forEach((sec) => {
-      if (sec.id !== 'home') {
-        sec.classList.add('reveal-section');
-      }
-    });
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
+    gsap.registerPlugin(ScrollTrigger);
+
+    const ctx = gsap.context(() => {
+      // Smooth scroll-scrubbed parallax drift on Hero portrait
+      const heroImg = document.querySelector('#home img');
+      if (heroImg) {
+        gsap.to(heroImg, {
+          yPercent: 10,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '#home',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true,
+          },
         });
-      },
-      { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
-    );
-
-    sections.forEach((sec) => {
-      if (sec.id !== 'home') {
-        observer.observe(sec);
       }
+
+      // Scroll-triggered storytelling reveals for every section below Hero
+      const sections = gsap.utils.toArray<HTMLElement>('main > section:not(#home)');
+      sections.forEach((sec) => {
+        gsap.from(sec, {
+          opacity: 0,
+          y: 36,
+          duration: 0.75,
+          ease: 'power3.out',
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: sec,
+            start: 'top 84%',
+            once: true,
+          },
+        });
+
+        // Subtle staggered card reveal inside each section
+        const cards = sec.querySelectorAll('article');
+        if (cards.length > 0) {
+          gsap.from(cards, {
+            opacity: 0,
+            y: 24,
+            duration: 0.6,
+            stagger: 0.08,
+            ease: 'power2.out',
+            clearProps: 'transform',
+            scrollTrigger: {
+              trigger: sec,
+              start: 'top 78%',
+              once: true,
+            },
+          });
+        }
+      });
     });
 
-    return () => observer.disconnect();
+    return () => ctx.revert();
   }, []);
 
   return (
