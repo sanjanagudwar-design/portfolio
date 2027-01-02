@@ -327,6 +327,13 @@ export const portfolioData = {
 
   certifications: [
     {
+      title: 'Core Java Programming (60 Hours)',
+      issuer: 'NICE Computer Education, Yavatmal (ID: COREJAVA/2025-26/M156)',
+      date: 'Apr 2026',
+      certificatePdfUrl: '/certificates/additional-achievements.pdf#page=2',
+      skills: ['Core Java', 'OOP', 'Programming'],
+    },
+    {
       title: 'Digital Marketing Certified',
       issuer: 'HubSpot Academy (Code: ef6d05a831624538b27af224a2b80971)',
       date: 'Nov 2026',
@@ -600,6 +607,51 @@ export const portfolioData = {
       year: '2026',
       badge: '32-Hr Hackathon',
       url: '/certificates/techbhasha-hackfest-2.jpg',
+    },
+    {
+      title: 'GCOEY Hack-Bite 2K26 1.0',
+      context: 'Govt. College of Engineering, Yavatmal • CESA (23 Oct 2026)',
+      outcome:
+        'Participated in GCOEY Hack-Bite 2K26 1.0, demonstrating creativity, teamwork, and technical problem solving.',
+      year: '2026',
+      badge: 'Hackathon',
+      url: '/certificates/additional-achievements.pdf#page=4',
+    },
+    {
+      title: 'CodeForge’26 — One Day Hackathon',
+      context: 'Babasaheb Naik College of Engineering, Pusad • IIC (8 Sep 2026)',
+      outcome:
+        'Earned Certificate of Achievement in innovation, technical skill, and teamwork at CodeForge’26.',
+      year: '2026',
+      badge: 'Hackathon',
+      url: '/certificates/additional-achievements.pdf#page=3',
+    },
+    {
+      title: 'PitchFest 2025',
+      context: 'Entrepreneurship Cell, PRMIT&R (19–20 Aug 2025)',
+      outcome:
+        'Participated in PitchFest 2025, showcasing entrepreneurial spirit and innovative thinking.',
+      year: '2025',
+      badge: 'Startup Pitch',
+      url: '/certificates/additional-achievements.pdf#page=1',
+    },
+    {
+      title: 'Tech-Fusion 2K25 — Circuit Design',
+      context: 'National Level Technical Fest • GCOEY ETSA (23–24 Apr 2025)',
+      outcome:
+        'Competed in Circuit Design at the National Level Technical Fest organized by Electronics & Telecom Engg.',
+      year: '2025',
+      badge: 'National Fest',
+      url: '/certificates/additional-achievements.pdf#page=6',
+    },
+    {
+      title: 'Tech-Fusion 2K25 — Project Presentation',
+      context: 'National Level Technical Fest • LiFi Technology (23–24 Apr 2025)',
+      outcome:
+        'Presented a technical project on LiFi Technology at GCOEY’s National Level Technical Fest.',
+      year: '2025',
+      badge: 'Presentation',
+      url: '/certificates/additional-achievements.pdf#page=7',
     },
   ] as AchievementItem[],
 
