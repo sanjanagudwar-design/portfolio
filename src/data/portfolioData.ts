@@ -644,6 +644,42 @@ export const portfolioData = {
       badge: 'Presentation',
       url: '/certificates/additional-achievements.pdf#page=7',
     },
+    {
+      title: 'CampusCrew Certificate of Excellence',
+      context: 'CampusCrew Ambassador Program • Top Performer (Dec 2026)',
+      outcome:
+        'Recognized among top quiz performers and received an exclusive priority invite to join the CampusCrew Ambassador Program.',
+      year: '2026',
+      badge: 'Excellence',
+      url: '/certificates/campuscrew-excellence-2026.pdf',
+    },
+    {
+      title: 'AWS Student Community Day Yavatmal',
+      context: 'AWS Student Builder Group Yavatmal • 18 Oct 2026',
+      outcome:
+        'Attended AWS Student Community Day Yavatmal, engaging with cloud builders and student developers.',
+      year: '2026',
+      badge: 'AWS Event',
+      url: '/certificates/aws-community-day-yavatmal.pdf',
+    },
+    {
+      title: 'CodePuneThinkers — Hack With Pune',
+      context: 'HackWithPune × Unstop • Team BuildBridge',
+      outcome:
+        'Participated in the CodePuneThinkers Hackathon representing JCET Yavatmal with Team BuildBridge.',
+      year: '2026',
+      badge: 'Hackathon',
+      url: '/certificates/hack-with-pune-2026.pdf',
+    },
+    {
+      title: 'Hack in Hills ’26',
+      context: 'Powered by TinyFish • Team BuildBridge',
+      outcome:
+        'Competed in Hack in Hills ’26 with Team BuildBridge, building and shipping innovative technical solutions.',
+      year: '2026',
+      badge: 'Hackathon',
+      url: '/certificates/hack-in-hills-2026.pdf',
+    },
   ] as AchievementItem[],
 
   education: [

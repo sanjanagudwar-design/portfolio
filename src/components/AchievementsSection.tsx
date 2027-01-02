@@ -21,8 +21,8 @@ export function AchievementsSection() {
 
         <div className="flex flex-wrap gap-2.5">
           {[
-            { value: '13', label: 'Milestones' },
-            { value: '7', label: 'Hackathons' },
+            { value: '17', label: 'Milestones' },
+            { value: '9', label: 'Hackathons' },
           ].map((stat) => (
             <div
               key={stat.label}
