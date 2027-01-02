@@ -100,6 +100,7 @@ export const portfolioData = {
     availability: 'Open to Internships & Full-Stack / AI Engineering Roles',
     photoUrl: '/sanjana-photo.jpg',
     email: 'sanjanagudwar@gmail.com',
+    web3formsAccessKey: '', // Free 250/mo direct Gmail delivery: get key at https://web3forms.com/#start
     resumePdfUrl: '', // Upgrade: add '/Sanjana_Gudwar_Resume.pdf' inside public/ (built-in Printable PDF Resume is active right now)
     aboutStory: [
       'I am a 3rd-year B.Tech Computer Engineering student at Jagadambha College of Engineering & Technology, Yavatmal (Autonomous • SGBAU), pairing core Java and Data Structures fundamentals with Python, React/TypeScript, and prompt engineering to build dependable web software.',

@@ -25,23 +25,67 @@ export function ResumeContactSection({ onOpenResume }: ResumeContactSectionProps
   const [senderName, setSenderName] = useState('');
   const [senderEmail, setSenderEmail] = useState('');
   const [messageText, setMessageText] = useState('');
-  const [sending] = useState(false);
-  const [sentStatus, setSentStatus] = useState<'idle' | 'success' | 'error'>('idle');
+  const [sending, setSending] = useState(false);
+  const [sentStatus, setSentStatus] = useState<'idle' | 'success' | 'gmail' | 'error'>('idle');
   const { profile, socials } = portfolioData;
 
-  const handleSendMessage = (e: React.FormEvent) => {
+  const gmailComposeHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+    profile.email
+  )}&su=${encodeURIComponent(
+    senderName.trim() ? `Portfolio Message from ${senderName.trim()}` : 'New Portfolio Message'
+  )}&body=${encodeURIComponent(
+    `Name: ${senderName.trim() || 'Portfolio Visitor'}\nEmail: ${senderEmail.trim() || 'Not provided'}\n\n${messageText.trim()}`
+  )}`;
+
+  const whatsappHref = `https://wa.me/918626057735?text=${encodeURIComponent(
+    `Hi Sanjana, I'm ${senderName.trim() || 'a visitor'} (${senderEmail.trim() || 'no email'}): ${messageText.trim()}`
+  )}`;
+
+  const handleSendMessage = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!messageText.trim()) return;
-    const subject = encodeURIComponent(
-      senderName.trim()
-        ? `Portfolio Message from ${senderName.trim()}`
-        : 'New Portfolio Message'
-    );
-    const body = encodeURIComponent(
-      `Name: ${senderName.trim() || 'Portfolio Visitor'}\nEmail: ${senderEmail.trim() || 'Not provided'}\n\n${messageText.trim()}`
-    );
-    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
-    setSentStatus('success');
+
+    const accessKey = profile.web3formsAccessKey?.trim();
+    if (!accessKey) {
+      window.open(gmailComposeHref, '_blank', 'noopener,noreferrer');
+      setSentStatus('gmail');
+      return;
+    }
+
+    setSending(true);
+    setSentStatus('idle');
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          name: senderName.trim() || 'Portfolio Visitor',
+          email: senderEmail.trim(),
+          replyto: senderEmail.trim(),
+          subject: senderName.trim()
+            ? `Portfolio Message from ${senderName.trim()}`
+            : 'New Portfolio Message',
+          message: messageText.trim(),
+        }),
+      });
+      const data = await res.json();
+      if (res.ok && data?.success) {
+        setSentStatus('success');
+        setSenderName('');
+        setSenderEmail('');
+        setMessageText('');
+      } else {
+        setSentStatus('error');
+      }
+    } catch {
+      setSentStatus('error');
+    } finally {
+      setSending(false);
+    }
   };
 
   const handleCopyEmail = async () => {
@@ -258,13 +302,34 @@ export function ResumeContactSection({ onOpenResume }: ResumeContactSectionProps
                 </button>
                 {sentStatus === 'success' && (
                   <p className="rounded-xl bg-[#5CE1B8]/15 px-3.5 py-2 text-center text-xs font-semibold text-[#5CE1B8]">
-                    Opening your email app with this message ready to send!
+                    Message delivered to Sanjana’s Gmail inbox! Thank you.
                   </p>
                 )}
+                {sentStatus === 'gmail' && (
+                  <div className="rounded-xl bg-[#5CE1B8]/15 px-3.5 py-2.5 text-center text-xs font-semibold text-[#5CE1B8]">
+                    <p>Gmail compose opened with your message — click Send inside Gmail, or reach out directly:</p>
+                    <div className="mt-2 flex flex-wrap justify-center gap-3 underline">
+                      <a href={gmailComposeHref} target="_blank" rel="noreferrer">
+                        Open in Gmail
+                      </a>
+                      <a href={whatsappHref} target="_blank" rel="noreferrer">
+                        Send on WhatsApp
+                      </a>
+                    </div>
+                  </div>
+                )}
                 {sentStatus === 'error' && (
-                  <p className="rounded-xl bg-rose-500/20 px-3.5 py-2 text-center text-xs font-semibold text-rose-200">
-                    Could not send right now. Please email {profile.email} directly.
-                  </p>
+                  <div className="rounded-xl bg-rose-500/20 px-3.5 py-2.5 text-center text-xs font-semibold text-rose-200">
+                    <p>Direct send failed. Send instantly via Gmail or WhatsApp:</p>
+                    <div className="mt-1.5 flex flex-wrap justify-center gap-3 underline">
+                      <a href={gmailComposeHref} target="_blank" rel="noreferrer">
+                        Open in Gmail
+                      </a>
+                      <a href={whatsappHref} target="_blank" rel="noreferrer">
+                        Send on WhatsApp
+                      </a>
+                    </div>
+                  </div>
                 )}
               </div>
             </form>
