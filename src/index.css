@@ -397,3 +397,36 @@ main article {
 .card-3d-tilt:hover::after {
   opacity: 1;
 }
+
+/* Crisp tactile hover lift, mint glow & spring press on all buttons & action links */
+main button,
+main a[class*='rounded-'],
+header button,
+footer a[class*='rounded-'],
+footer button {
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+main button:hover,
+main a[class*='rounded-']:hover,
+header button:hover,
+footer a[class*='rounded-']:hover,
+footer button:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 8px 20px -6px rgba(13, 38, 38, 0.28);
+}
+
+main button:active,
+main a[class*='rounded-']:active,
+header button:active,
+footer a[class*='rounded-']:active,
+footer button:active {
+  transform: translateY(0) scale(0.96);
+  box-shadow: 0 2px 6px -2px rgba(13, 38, 38, 0.2);
+}
+
+/* Mint CTA buttons get a crisp signature glow on hover */
+button.bg-\[\#5CE1B8\]:hover,
+a.bg-\[\#5CE1B8\]:hover {
+  box-shadow: 0 10px 24px -6px rgba(92, 225, 184, 0.55);
+}
