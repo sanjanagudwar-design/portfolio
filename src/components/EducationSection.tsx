@@ -1,48 +1,21 @@
-import { useState } from 'react';
-import { Award, ExternalLink, FileText, GraduationCap, MapPin, X } from 'lucide-react';
+import { Award, GraduationCap, MapPin } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 
-interface SemesterReport {
+interface SemesterSummary {
   sem: string;
   term: string;
   sgpa: number;
   credits: string;
-  reportUrl: string;
 }
 
-const semesters: SemesterReport[] = [
-  {
-    sem: 'Semester 1',
-    term: 'ODD 2024-25',
-    sgpa: 7.41,
-    credits: '20 Credits',
-    reportUrl: '/report-cards/sem-1.jpg',
-  },
-  {
-    sem: 'Semester 2',
-    term: 'EVEN 2024-25',
-    sgpa: 8.17,
-    credits: '21 Credits',
-    reportUrl: '/report-cards/sem-2.jpg',
-  },
-  {
-    sem: 'Semester 3',
-    term: 'ODD 2025-26',
-    sgpa: 8.22,
-    credits: '23 Credits',
-    reportUrl: '/report-cards/sem-3.jpg',
-  },
-  {
-    sem: 'Semester 4',
-    term: 'EVEN 2025-26',
-    sgpa: 7.8,
-    credits: '20 Credits',
-    reportUrl: '/report-cards/sem-4.jpg',
-  },
+const semesters: SemesterSummary[] = [
+  { sem: 'Semester 1', term: 'ODD 2024-25', sgpa: 7.41, credits: '20 Credits' },
+  { sem: 'Semester 2', term: 'EVEN 2024-25', sgpa: 8.17, credits: '21 Credits' },
+  { sem: 'Semester 3', term: 'ODD 2025-26', sgpa: 8.22, credits: '23 Credits' },
+  { sem: 'Semester 4', term: 'EVEN 2025-26', sgpa: 7.8, credits: '20 Credits' },
 ];
 
 export function EducationSection() {
-  const [activeReport, setActiveReport] = useState<SemesterReport | null>(null);
   const edu = portfolioData.education[0];
 
   return (
@@ -126,71 +99,11 @@ export function EducationSection() {
                 <span className="rounded-md bg-[#EAF5F1] px-2 py-0.5 font-mono text-[10px] font-bold text-emerald-700">
                   PASS
                 </span>
-                <button
-                  type="button"
-                  onClick={() => setActiveReport(s)}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#0D2626] px-3.5 py-2 text-xs font-bold text-[#5CE1B8] transition-colors hover:bg-[#123333]"
-                >
-                  <FileText className="h-3.5 w-3.5" />
-                  View
-                </button>
               </div>
             </div>
           ))}
         </div>
       </article>
-
-      {/* Individual Report Card Lightbox Viewer */}
-      {activeReport && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-4 backdrop-blur-sm"
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${activeReport.sem} grade report`}
-        >
-          <div className="relative flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl bg-white">
-            <div className="flex items-center justify-between bg-[#0D2626] px-5 py-3.5 text-white">
-              <div>
-                <h3 className="font-display text-base font-bold">
-                  {activeReport.sem} Grade Report
-                </h3>
-                <p className="font-mono text-[11px] text-[#5CE1B8]">
-                  {activeReport.term} • SGPA {activeReport.sgpa.toFixed(2)} • {activeReport.credits}
-                </p>
-              </div>
-              <div className="flex items-center gap-2">
-                <a
-                  href={activeReport.reportUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 rounded-lg bg-[#5CE1B8] px-3 py-1.5 text-xs font-bold text-[#0D2626] hover:bg-[#47CFA5]"
-                >
-                  Open Full
-                  <ExternalLink className="h-3 w-3" />
-                </a>
-                <button
-                  type="button"
-                  onClick={() => setActiveReport(null)}
-                  aria-label="Close report card viewer"
-                  className="rounded-lg border border-white/20 p-1.5 text-white hover:bg-white/10"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
-            </div>
-
-            <div className="flex-1 overflow-y-auto bg-[#F6F8F8] p-4 sm:p-6">
-              <div className="mx-auto overflow-hidden rounded-2xl border border-slate-200 bg-white p-2">
-                <img
-                  src={activeReport.reportUrl}
-                  alt={`${activeReport.sem} official grade report`}
-                  className="h-auto w-full rounded-xl object-contain"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   );
 }
