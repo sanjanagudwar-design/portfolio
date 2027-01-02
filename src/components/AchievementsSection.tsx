@@ -44,7 +44,7 @@ export function AchievementsSection() {
       <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
         {portfolioData.achievements.map((item, idx) => {
           const Icon = badgeIcons[idx % badgeIcons.length];
-          const isHighlight = idx === 4 || idx === 5;
+          const isHighlight = item.badge === 'Hackathon Win';
           return (
             <article
               key={item.title}
