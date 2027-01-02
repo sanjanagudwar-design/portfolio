@@ -565,6 +565,42 @@ export const portfolioData = {
       badge: 'Hackathon Win',
       url: 'https://github.com/sanjanagudwar-design/Smart-Mandi',
     },
+    {
+      title: 'Prarambh 2.0 Hackathon',
+      context: 'Engineering India, YCCE Nagpur • Team BuildBridge (03 Oct 2026)',
+      outcome:
+        'Actively competed in the Prarambh 2.0 Hackathon demonstrating teamwork, creativity, and rapid prototyping.',
+      year: '2026',
+      badge: 'Hackathon',
+      url: '/certificates/ycce-prarambh-2.jpg',
+    },
+    {
+      title: 'QuizOff 2026 — India’s Biggest AI Quiz',
+      context: 'CampusCrew × Unstop • 19 Jul 2026',
+      outcome:
+        'Selected to compete among 5,25,000+ students from 48,500+ institutions across 35+ countries in India’s biggest AI quiz.',
+      year: '2026',
+      badge: 'National Quiz',
+      url: '/certificates/unstop-quizoff-2026.jpg',
+    },
+    {
+      title: 'AI Tools & ChatGPT Workshop',
+      context: 'be10X • Verified Completion (12 Jul 2026)',
+      outcome:
+        'Completed hands-on training in AI-powered presentations, rapid data analysis, and AI-assisted coding & debugging.',
+      year: '2026',
+      badge: 'AI Workshop',
+      url: '/certificates/be10x-ai-tools-workshop.jpg',
+    },
+    {
+      title: 'TechBhasha HackFest 2.0',
+      context: 'TechBhasha & Infynix Tech • 32-Hr Hackathon (ID: TB-HF2-108)',
+      outcome:
+        'Completed a 32-hour online hackathon applying creativity, innovation, teamwork, and real-world problem solving.',
+      year: '2026',
+      badge: '32-Hr Hackathon',
+      url: '/certificates/techbhasha-hackfest-2.jpg',
+    },
   ] as AchievementItem[],
 
   education: [
