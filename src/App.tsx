@@ -60,7 +60,7 @@ export function App() {
 
         // Subtle staggered card reveal inside each section
         const cards = sec.querySelectorAll('article');
-        if (cards.length > 0) {
+        if (cards.length > 0 && sec.id !== 'certifications' && sec.id !== 'journey') {
           gsap.from(cards, {
             opacity: 0,
             y: 24,
@@ -76,6 +76,42 @@ export function App() {
           });
         }
       });
+
+      // Horizontal sweep-in for Certifications cards when dashboard opens
+      const certCards = gsap.utils.toArray<HTMLElement>('#certifications article');
+      if (certCards.length > 0) {
+        gsap.from(certCards, {
+          opacity: 0,
+          x: 70,
+          duration: 0.7,
+          stagger: 0.06,
+          ease: 'power3.out',
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: '#certifications',
+            start: 'top 78%',
+            once: true,
+          },
+        });
+      }
+
+      // Horizontal sweep-in for Published White Papers shelf when dashboard opens
+      const paperCards = gsap.utils.toArray<HTMLElement>('#whitepapers article');
+      if (paperCards.length > 0) {
+        gsap.from(paperCards, {
+          opacity: 0,
+          x: -70,
+          duration: 0.75,
+          stagger: 0.09,
+          ease: 'power3.out',
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: '#whitepapers',
+            start: 'top 82%',
+            once: true,
+          },
+        });
+      }
     });
 
     // Real-time 3D cursor-tilt effect on all portfolio cards (Projects, Certs, White Papers, Achievements)
