@@ -78,7 +78,45 @@ export function App() {
       });
     });
 
-    return () => ctx.revert();
+    // Real-time 3D cursor-tilt effect on all portfolio cards (Projects, Certs, White Papers, Achievements)
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('main article'));
+    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    const cleanups: Array<() => void> = [];
+    if (canHover) {
+      cards.forEach((card) => {
+        card.classList.add('card-3d-tilt');
+
+        const handleMove = (e: MouseEvent) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const rx = ((y - rect.height / 2) / (rect.height / 2)) * -6;
+          const ry = ((x - rect.width / 2) / (rect.width / 2)) * 6;
+          card.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
+          card.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
+          card.style.setProperty('--mx', `${((x / rect.width) * 100).toFixed(1)}%`);
+          card.style.setProperty('--my', `${((y / rect.height) * 100).toFixed(1)}%`);
+        };
+
+        const handleLeave = () => {
+          card.style.setProperty('--rx', '0deg');
+          card.style.setProperty('--ry', '0deg');
+        };
+
+        card.addEventListener('mousemove', handleMove);
+        card.addEventListener('mouseleave', handleLeave);
+        cleanups.push(() => {
+          card.removeEventListener('mousemove', handleMove);
+          card.removeEventListener('mouseleave', handleLeave);
+        });
+      });
+    }
+
+    return () => {
+      ctx.revert();
+      cleanups.forEach((fn) => fn());
+    };
   }, []);
 
   return (
