@@ -23,20 +23,47 @@ interface ResumeContactSectionProps {
 export function ResumeContactSection({ onOpenResume }: ResumeContactSectionProps) {
   const [copied, setCopied] = useState(false);
   const [senderName, setSenderName] = useState('');
+  const [senderEmail, setSenderEmail] = useState('');
   const [messageText, setMessageText] = useState('');
+  const [sending, setSending] = useState(false);
+  const [sentStatus, setSentStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const { profile, socials } = portfolioData;
 
-  const handleSendMessage = (e: React.FormEvent) => {
+  const handleSendMessage = async (e: React.FormEvent) => {
     e.preventDefault();
-    const subject = encodeURIComponent(
-      senderName.trim() ? `Portfolio Inquiry from ${senderName.trim()}` : 'Portfolio Inquiry'
-    );
-    const body = encodeURIComponent(messageText.trim() || 'Hi Sanjana, I saw your portfolio and would love to connect!');
-    window.open(
-      `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}&su=${subject}&body=${body}`,
-      '_blank',
-      'noopener,noreferrer'
-    );
+    if (!messageText.trim()) return;
+    setSending(true);
+    setSentStatus('idle');
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(profile.email)}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: senderName.trim() || 'Portfolio Visitor',
+          email: senderEmail.trim() || 'no-reply@portfolio.local',
+          message: messageText.trim(),
+          _subject: senderName.trim()
+            ? `Portfolio Message from ${senderName.trim()}`
+            : 'New Portfolio Message',
+          _captcha: 'false',
+        }),
+      });
+      if (res.ok) {
+        setSentStatus('success');
+        setSenderName('');
+        setSenderEmail('');
+        setMessageText('');
+      } else {
+        setSentStatus('error');
+      }
+    } catch {
+      setSentStatus('error');
+    } finally {
+      setSending(false);
+    }
   };
 
   const handleCopyEmail = async () => {
@@ -197,7 +224,7 @@ export function ResumeContactSection({ onOpenResume }: ResumeContactSectionProps
             >
               <h3 className="font-display text-xl font-bold text-white">Send a quick message</h3>
               <p className="mt-1 text-xs text-slate-300">
-                Opens Gmail compose pre-filled and ready to send.
+                Delivered directly to my Gmail inbox — no popup or email app required.
               </p>
 
               <div className="mt-5 space-y-4">
@@ -208,9 +235,24 @@ export function ResumeContactSection({ onOpenResume }: ResumeContactSectionProps
                   <input
                     id="contact-name"
                     type="text"
+                    required
                     value={senderName}
                     onChange={(e) => setSenderName(e.target.value)}
                     placeholder="e.g. Alex from Tech Team"
+                    className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#091B1B]/70 px-4 py-2.5 text-sm text-white placeholder-slate-400 outline-none transition-colors focus:border-[#5CE1B8]"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="contact-email" className="block font-mono text-[11px] font-bold uppercase tracking-wider text-[#5CE1B8]">
+                    Your Email
+                  </label>
+                  <input
+                    id="contact-email"
+                    type="email"
+                    required
+                    value={senderEmail}
+                    onChange={(e) => setSenderEmail(e.target.value)}
+                    placeholder="you@example.com"
                     className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#091B1B]/70 px-4 py-2.5 text-sm text-white placeholder-slate-400 outline-none transition-colors focus:border-[#5CE1B8]"
                   />
                 </div>
@@ -220,7 +262,8 @@ export function ResumeContactSection({ onOpenResume }: ResumeContactSectionProps
                   </label>
                   <textarea
                     id="contact-msg"
-                    rows={4}
+                    rows={3}
+                    required
                     value={messageText}
                     onChange={(e) => setMessageText(e.target.value)}
                     placeholder="Hi Sanjana, I'd love to discuss an internship / collaboration..."
@@ -229,11 +272,22 @@ export function ResumeContactSection({ onOpenResume }: ResumeContactSectionProps
                 </div>
                 <button
                   type="submit"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#5CE1B8] px-5 py-3 text-sm font-bold text-[#0D2626] transition-colors hover:bg-[#47CFA5]"
+                  disabled={sending}
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#5CE1B8] px-5 py-3 text-sm font-bold text-[#0D2626] transition-colors hover:bg-[#47CFA5] disabled:opacity-60"
                 >
                   <Send className="h-4 w-4" />
-                  Send via Gmail
+                  {sending ? 'Sending...' : 'Send Message'}
                 </button>
+                {sentStatus === 'success' && (
+                  <p className="rounded-xl bg-[#5CE1B8]/15 px-3.5 py-2 text-center text-xs font-semibold text-[#5CE1B8]">
+                    Message sent! Thank you — I’ll reply soon.
+                  </p>
+                )}
+                {sentStatus === 'error' && (
+                  <p className="rounded-xl bg-rose-500/20 px-3.5 py-2 text-center text-xs font-semibold text-rose-200">
+                    Could not send right now. Please email {profile.email} directly.
+                  </p>
+                )}
               </div>
             </form>
           </div>
