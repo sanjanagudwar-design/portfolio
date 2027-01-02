@@ -25,45 +25,23 @@ export function ResumeContactSection({ onOpenResume }: ResumeContactSectionProps
   const [senderName, setSenderName] = useState('');
   const [senderEmail, setSenderEmail] = useState('');
   const [messageText, setMessageText] = useState('');
-  const [sending, setSending] = useState(false);
+  const [sending] = useState(false);
   const [sentStatus, setSentStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const { profile, socials } = portfolioData;
 
-  const handleSendMessage = async (e: React.FormEvent) => {
+  const handleSendMessage = (e: React.FormEvent) => {
     e.preventDefault();
     if (!messageText.trim()) return;
-    setSending(true);
-    setSentStatus('idle');
-    try {
-      const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(profile.email)}`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          name: senderName.trim() || 'Portfolio Visitor',
-          email: senderEmail.trim() || 'no-reply@portfolio.local',
-          message: messageText.trim(),
-          _subject: senderName.trim()
-            ? `Portfolio Message from ${senderName.trim()}`
-            : 'New Portfolio Message',
-          _captcha: 'false',
-        }),
-      });
-      if (res.ok) {
-        setSentStatus('success');
-        setSenderName('');
-        setSenderEmail('');
-        setMessageText('');
-      } else {
-        setSentStatus('error');
-      }
-    } catch {
-      setSentStatus('error');
-    } finally {
-      setSending(false);
-    }
+    const subject = encodeURIComponent(
+      senderName.trim()
+        ? `Portfolio Message from ${senderName.trim()}`
+        : 'New Portfolio Message'
+    );
+    const body = encodeURIComponent(
+      `Name: ${senderName.trim() || 'Portfolio Visitor'}\nEmail: ${senderEmail.trim() || 'Not provided'}\n\n${messageText.trim()}`
+    );
+    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+    setSentStatus('success');
   };
 
   const handleCopyEmail = async () => {
@@ -280,7 +258,7 @@ export function ResumeContactSection({ onOpenResume }: ResumeContactSectionProps
                 </button>
                 {sentStatus === 'success' && (
                   <p className="rounded-xl bg-[#5CE1B8]/15 px-3.5 py-2 text-center text-xs font-semibold text-[#5CE1B8]">
-                    Message sent! Thank you — I’ll reply soon.
+                    Opening your email app with this message ready to send!
                   </p>
                 )}
                 {sentStatus === 'error' && (
