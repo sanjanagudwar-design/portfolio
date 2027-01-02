@@ -248,3 +248,67 @@ html.dark main article:hover {
   opacity: 1;
   transform: translateY(0) scale(1);
 }
+
+/* ==========================================================
+   LOCKED DESIGN SYSTEM
+   3 Colours • 2 Fonts • 1 Spacing Scale (Light & Dark Mode)
+   ========================================================== */
+:root {
+  /* 3 Locked Colours */
+  --color-primary: #0D2626;
+  --color-accent: #5CE1B8;
+  --color-surface: #F6F8F8;
+
+  /* 2 Locked Fonts */
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+
+  /* 1 Locked Spacing Scale (8px rhythm) */
+  --space-section: 4rem;
+  --space-card: 1.75rem;
+  --space-gap: 1.25rem;
+  --radius-card: 1.5rem;
+}
+
+html.dark {
+  --color-primary: #0D2626;
+  --color-accent: #5CE1B8;
+  --color-surface: #081515;
+}
+
+/* Enforce 2 locked fonts across the entire app */
+body,
+p,
+a,
+button,
+input,
+textarea,
+span,
+li,
+.font-mono {
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Enforce uniform vertical section spacing scale */
+main > section {
+  padding-top: var(--space-section);
+  padding-bottom: var(--space-section);
+}
+
+#home {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* Enforce consistent rounded-card geometry */
+main article {
+  border-radius: var(--radius-card);
+}
