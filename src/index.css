@@ -263,12 +263,26 @@ html.dark main article:hover {
   --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
   --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
 
-  /* 1 Locked Spacing Scale (8px rhythm) */
-  --space-section: 4rem;
-  --space-card: 1.75rem;
-  --space-gap: 1.25rem;
-  --radius-card: 1.5rem;
+  /* 1 Locked 8px Spacing Grid: 8, 16, 24, 32, 48, 64 */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-6: 48px;
+  --space-8: 64px;
+  --space-section: var(--space-8);
+  --space-card: var(--space-3);
+  --space-gap: var(--space-3);
+  --radius-card: var(--space-3);
 }
+
+/* Snap off-grid gap utilities onto the 8px grid (8, 16, 24, 32, 48, 64) */
+.gap-1\.5 { gap: var(--space-1); }
+.gap-2\.5 { gap: var(--space-1); }
+.gap-3, .gap-3\.5 { gap: var(--space-2); }
+.gap-5 { gap: var(--space-3); }
+.gap-7 { gap: var(--space-4); }
+.gap-10 { gap: var(--space-6); }
 
 html.dark {
   --color-primary: #0D2626;
