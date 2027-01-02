@@ -23,7 +23,6 @@ export function AchievementsSection() {
           {[
             { value: '14', label: 'Milestones' },
             { value: '7', label: 'Hackathons' },
-            { value: '5', label: 'Zenodo DOIs' },
           ].map((stat) => (
             <div
               key={stat.label}
