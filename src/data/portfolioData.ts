@@ -564,15 +564,6 @@ export const portfolioData = {
       url: '/certificates/ecell-startup-carnival-coordinator.pdf',
     },
     {
-      title: 'Smart Mandi Price Advisor & Market Atlas',
-      context: 'Hackathon-Winning Agricultural Intelligence Platform',
-      outcome:
-        'Engineered net-profit mandi ranking across 51 Indian markets, 85,590 historical records, Haversine freight estimation, and live AGMARKNET feeds.',
-      year: '2026',
-      badge: 'Hackathon Win',
-      url: 'https://github.com/sanjanagudwar-design/Smart-Mandi',
-    },
-    {
       title: 'Prarambh 2.0 Hackathon',
       context: 'Engineering India, YCCE Nagpur • Team BuildBridge (03 Oct 2026)',
       outcome:
