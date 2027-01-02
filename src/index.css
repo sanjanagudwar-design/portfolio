@@ -431,63 +431,19 @@ a.bg-\[\#5CE1B8\]:hover {
   box-shadow: 0 10px 24px -6px rgba(92, 225, 184, 0.55);
 }
 
-/* Gentle staggered floating motion for Projects & White Paper cards */
+/* Gentle staggered floating motion using `translate` so it never conflicts with 3D `transform` tilt */
 @keyframes floatCard {
   0%, 100% {
-    transform: translateY(0px);
+    translate: 0 0px;
   }
   50% {
-    transform: translateY(-8px);
+    translate: 0 -8px;
   }
 }
 
-/* Smooth horizontal train-track glide for Projects & White Paper rows */
-@keyframes trainGlide {
-  0%, 100% {
-    transform: translateX(0px);
-  }
-  50% {
-    transform: translateX(-180px);
-  }
-}
-
-@keyframes trainGlideShort {
-  0%, 100% {
-    transform: translateX(0px);
-  }
-  50% {
-    transform: translateX(-90px);
-  }
-}
-
-#projects > div.overflow-x-auto > article {
+#projects article,
+#whitepapers article {
   animation: floatCard 4.5s ease-in-out infinite;
-}
-
-#projects > div.overflow-x-auto {
-  overflow: hidden;
-}
-
-#projects > div.overflow-x-auto:hover > article {
-  animation-play-state: paused;
-}
-
-/* Smooth continuous horizontal marquee rail on Projects & White Papers */
-@media (min-width: 768px) {
-  #projects > div.overflow-x-auto > * {
-    flex-shrink: 0;
-  }
-  #projects > div.overflow-x-auto {
-    display: flex;
-    animation: trainGlide 14s ease-in-out infinite;
-  }
-  #whitepapers > div.grid {
-    animation: trainGlideShort 16s ease-in-out infinite;
-  }
-  #projects > div.overflow-x-auto:hover,
-  #whitepapers > div.grid:hover {
-    animation-play-state: paused;
-  }
 }
 
 #projects article:nth-child(even),
@@ -508,9 +464,7 @@ a.bg-\[\#5CE1B8\]:hover {
 
 @media (prefers-reduced-motion: reduce) {
   #projects article,
-  #whitepapers article,
-  #projects > div.overflow-x-auto,
-  #whitepapers > div.grid {
+  #whitepapers article {
     animation: none;
   }
 }

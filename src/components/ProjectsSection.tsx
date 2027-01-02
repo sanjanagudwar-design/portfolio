@@ -228,7 +228,7 @@ export function ProjectsSection() {
       {/* Horizontal Showcase Row */}
       <div
         ref={scrollRef}
-        className="mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4"
+        className="mt-6 flex snap-x snap-mandatory gap-5 overflow-x-auto py-5"
       >
         {visibleProjects.map((project, idx) => {
           const Icon = previewIcons[project.previewType];
