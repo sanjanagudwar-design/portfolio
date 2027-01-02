@@ -441,9 +441,53 @@ a.bg-\[\#5CE1B8\]:hover {
   }
 }
 
-#projects article,
-#whitepapers article {
+/* Smooth horizontal train-track glide for Projects & White Paper rows */
+@keyframes trainGlide {
+  0%, 100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(-180px);
+  }
+}
+
+@keyframes trainGlideShort {
+  0%, 100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(-90px);
+  }
+}
+
+#projects > div.overflow-x-auto > article {
   animation: floatCard 4.5s ease-in-out infinite;
+}
+
+#projects > div.overflow-x-auto {
+  overflow: hidden;
+}
+
+#projects > div.overflow-x-auto:hover > article {
+  animation-play-state: paused;
+}
+
+/* Smooth continuous horizontal marquee rail on Projects & White Papers */
+@media (min-width: 768px) {
+  #projects > div.overflow-x-auto > * {
+    flex-shrink: 0;
+  }
+  #projects > div.overflow-x-auto {
+    display: flex;
+    animation: trainGlide 14s ease-in-out infinite;
+  }
+  #whitepapers > div.grid {
+    animation: trainGlideShort 16s ease-in-out infinite;
+  }
+  #projects > div.overflow-x-auto:hover,
+  #whitepapers > div.grid:hover {
+    animation-play-state: paused;
+  }
 }
 
 #projects article:nth-child(even),
@@ -464,7 +508,9 @@ a.bg-\[\#5CE1B8\]:hover {
 
 @media (prefers-reduced-motion: reduce) {
   #projects article,
-  #whitepapers article {
+  #whitepapers article,
+  #projects > div.overflow-x-auto,
+  #whitepapers > div.grid {
     animation: none;
   }
 }
