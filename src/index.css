@@ -290,6 +290,18 @@ html.dark {
   --color-surface: #081515;
 }
 
+/* 60-30-10 Color Rule: keep Mint (#5CE1B8) reserved primarily for buttons & CTAs */
+.bg-\[\#5CE1B8\]:not(a):not(button) {
+  background-color: #EAF5F1;
+  color: #0D2626;
+}
+
+button.bg-\[\#5CE1B8\],
+a.bg-\[\#5CE1B8\] {
+  background-color: var(--color-accent);
+  color: var(--color-primary);
+}
+
 /* Enforce 3 locked text sizes: 72px/40px headlines, 18px body, 14px labels */
 :root {
   --text-headline: 72px;
