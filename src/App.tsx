@@ -60,7 +60,12 @@ export function App() {
 
         // Subtle staggered card reveal inside each section
         const cards = sec.querySelectorAll('article');
-        if (cards.length > 0 && sec.id !== 'certifications' && sec.id !== 'journey') {
+        if (
+          cards.length > 0 &&
+          sec.id !== 'certifications' &&
+          sec.id !== 'journey' &&
+          sec.id !== 'achievements'
+        ) {
           gsap.from(cards, {
             opacity: 0,
             y: 24,
@@ -108,6 +113,24 @@ export function App() {
           scrollTrigger: {
             trigger: '#whitepapers',
             start: 'top 82%',
+            once: true,
+          },
+        });
+      }
+
+      // Horizontal sweep-in for Achievements cards when dashboard opens
+      const achievementCards = gsap.utils.toArray<HTMLElement>('#achievements article');
+      if (achievementCards.length > 0) {
+        gsap.from(achievementCards, {
+          opacity: 0,
+          x: 70,
+          duration: 0.7,
+          stagger: 0.05,
+          ease: 'power3.out',
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: '#achievements',
+            start: 'top 80%',
             once: true,
           },
         });
