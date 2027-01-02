@@ -15,7 +15,7 @@ export function AchievementsSection() {
             </span>
           </div>
           <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-[#0D2626] sm:text-4xl">
-            Wins, Cohorts &amp; <span className="text-emerald-700">Milestones</span>
+            My <span className="text-emerald-700">Achievements</span>
           </h2>
         </div>
 
