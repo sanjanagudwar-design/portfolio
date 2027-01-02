@@ -565,15 +565,6 @@ export const portfolioData = {
       badge: 'Hackathon Win',
       url: 'https://github.com/sanjanagudwar-design/Smart-Mandi',
     },
-    {
-      title: 'Published Technical White Paper on Zenodo',
-      context: 'DOI: 10.5281/zenodo.25609116',
-      outcome:
-        'Authored and published the SpeakSmart voice coaching architecture paper with formal BibTeX citation and live Netlify deployment.',
-      year: '2026',
-      badge: 'Publication',
-      url: 'https://doi.org/10.5281/zenodo.25609116',
-    },
   ] as AchievementItem[],
 
   education: [
