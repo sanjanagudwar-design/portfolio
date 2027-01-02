@@ -8,7 +8,6 @@ import { CertificationsSection } from './components/CertificationsSection';
 import { JourneySection } from './components/JourneySection';
 import { AchievementsSection } from './components/AchievementsSection';
 import { EducationSection } from './components/EducationSection';
-import { FaqSection } from './components/FaqSection';
 import { ResumeContactSection } from './components/ResumeContactSection';
 import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { LoadingScreen } from './components/LoadingScreen';
@@ -70,8 +69,6 @@ export function App() {
         <AchievementsSection />
         {/* 9. Education */}
         <EducationSection />
-        {/* 9b. FAQ */}
-        <FaqSection />
         {/* 10. Contact & Resume */}
         <ResumeContactSection onOpenResume={openResume} />
       </main>
